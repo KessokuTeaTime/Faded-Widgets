@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "band.kessokuteatime.fadedwidgets.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "BossHealthOverlayMixin",
+    "ChatComponentMixin",
+    "DebugScreenOverlayMixin",
+    "GameRendererMixin",
+    "GuiGraphicsExtractorMixin",
+    "GuiItemRenderStateMixin",
+    "GuiRendererMixin",
+    "HudMixin",
+    "OversizedItemRenderStateMixin",
+    "PictureInPictureRendererMixin",
+    "PlayerTabOverlayMixin",
+    "SpectatorGuiMixin",
+    "ToastManagerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

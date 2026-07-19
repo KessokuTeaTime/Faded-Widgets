@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "fadedwidgets",
+  "version": "${version}",
+  "name": "${displayName}",
+  "description": "Let widgets fade as you hide them!",
+  "authors": [
+    "Kessoku Tea Time",
+    "KrLite"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/faded-widgets",
+    "sources": "https://github.com/KessokuTeaTime/Faded-Widgets",
+    "issues": "https://github.com/KessokuTeaTime/Faded-Widgets/issues"
+  },
+  "license": "GPL-3.0-only",
+  "icon": "assets/fadedwidgets/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "band.kessokuteatime.fadedwidgets.fabric.FadedWidgetsFabric"
+    ]
+  },
+  "mixins": [
+    "fadedwidgets.mixins.json",
+    "fadedwidgets-fabric.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${fabricLoaderVersion}",
+    "minecraft": "${fabricMinecraftVersionRange}",
+    "java": ">=${javaVersion}"
+  },
+  "suggests": {
+    "verticality": ">=4.2.0"
+  }
+}

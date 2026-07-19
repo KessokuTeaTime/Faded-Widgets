@@ -1,0 +1,36 @@
+modLoader = "javafml"
+loaderVersion = "[3,)"
+license = "GPL-3.0-only"
+
+[[mods]]
+modId = "fadedwidgets_visual_test"
+version = "1.0.0"
+displayName = "Faded Widgets Visual Test"
+description = "Captures deterministic Faded Widgets screenshots during CI."
+
+[features.fadedwidgets_visual_test]
+javaVersion = "[25,)"
+
+[[dependencies.fadedwidgets_visual_test]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.2.0.25-beta,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.fadedwidgets_visual_test]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.2,26.3)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.fadedwidgets_visual_test]]
+modId = "fadedwidgets"
+type = "required"
+versionRange = "[2.3.0,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[mixins]]
+config = "fadedwidgets-visual-test-neoforge.mixins.json"

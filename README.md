@@ -4,6 +4,12 @@
 
 **Faded Widgets** is a lightweight mod that provides animation when you hide or show the hud by pressing <kbd>F1</kbd>.
 
+## Installation
+
+**Faded Widgets 2.3.0** supports **Fabric** and **NeoForge** on Minecraft `26.2`. [Verticality](https://modrinth.com/mod/verticality) is optional; when installed, the hotbar follows its vertical exit direction.
+
+The `Visual Test` workflow runs both loaders under Xvfb and uploads visible, fade-out, and fade-in frames without opening a local Minecraft window.
+
 <br />
 
 <div align="center">
