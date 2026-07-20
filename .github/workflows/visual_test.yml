@@ -1,6 +1,9 @@
 name: Visual Test
 
 on:
+  push:
+    branches:
+      - "arch/**"
   pull_request:
   workflow_dispatch:
 
