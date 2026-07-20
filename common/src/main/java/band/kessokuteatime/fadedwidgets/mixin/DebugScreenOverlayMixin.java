@@ -21,7 +21,7 @@ public abstract class DebugScreenOverlayMixin {
 		float shift = graphics.guiWidth() * FadedWidgets.fading();
 		FadedWidgets.withFade(
 				graphics,
-				rightAligned ? shift : -shift,
+				rightAligned ? -shift : shift,
 				0.0F,
 				FadedWidgets.Tint.NONE,
 				() -> original.call(graphics, lines, rightAligned)
