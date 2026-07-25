@@ -8,32 +8,27 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.Hud;
-import net.minecraft.client.gui.contextualbar.ContextualBar;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.contextualbar.ContextualBarRenderer;
 import net.minecraft.world.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(value = Hud.class, priority = 1100)
+@Mixin(value = Gui.class, priority = 1100)
 public abstract class HudMixin {
 	@Shadow
-	private boolean isHidden;
+	@Final
+	private Minecraft minecraft;
 
 	@Inject(method = "<init>", at = @At("TAIL"))
 	private void fadedWidgets$initialize(Minecraft minecraft, CallbackInfo callback) {
-		FadedWidgets.initialize(this.isHidden);
+		FadedWidgets.initialize(minecraft.options.hideGui);
 	}
 
-	@WrapMethod(method = "toggle")
-	private void fadedWidgets$toggle(Operation<Void> original) {
-		FadedWidgets.toggle();
-		if (!FadedWidgets.targetHidden()) {
-			this.isHidden = false;
-		}
-	}
 
 	@Inject(method = "extractRenderState", at = @At("HEAD"))
 	private void fadedWidgets$commitHidden(
@@ -42,7 +37,7 @@ public abstract class HudMixin {
 			CallbackInfo callback
 	) {
 		if (FadedWidgets.shouldCommitHidden()) {
-			this.isHidden = true;
+			this.minecraft.options.hideGui = true;
 		}
 	}
 
@@ -109,11 +104,11 @@ public abstract class HudMixin {
 			},
 			at = @At(
 					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
+				target = "Lnet/minecraft/client/gui/contextualbar/ContextualBarRenderer;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
 			)
 	)
 	private void fadedWidgets$fadeContextualBarBackground(
-			ContextualBar bar,
+			ContextualBarRenderer bar,
 			GuiGraphicsExtractor graphics,
 			DeltaTracker deltaTracker,
 			Operation<Void> original
@@ -134,11 +129,11 @@ public abstract class HudMixin {
 			},
 			at = @At(
 					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
+				target = "Lnet/minecraft/client/gui/contextualbar/ContextualBarRenderer;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
 			)
 	)
 	private void fadedWidgets$fadeContextualBarContents(
-			ContextualBar bar,
+			ContextualBarRenderer bar,
 			GuiGraphicsExtractor graphics,
 			DeltaTracker deltaTracker,
 			Operation<Void> original
@@ -159,7 +154,7 @@ public abstract class HudMixin {
 			},
 			at = @At(
 					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractExperienceLevel(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;I)V"
+				target = "Lnet/minecraft/client/gui/contextualbar/ContextualBarRenderer;extractExperienceLevel(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;I)V"
 			)
 	)
 	private void fadedWidgets$fadeExperienceLevel(
