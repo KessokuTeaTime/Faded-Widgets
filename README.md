@@ -10,10 +10,10 @@
   <picture>
     <source
       media="(prefers-color-scheme: dark)"
-      srcset="https://github.com/KessokuTeaTime/Faded-Widgets/blob/artwork/content/black.gif?raw=true"
+      srcset="https://raw.githubusercontent.com/KessokuTeaTime/artwork/main/videos/Faded-Widgets/black.gif"
     />
   </picture>
-  <img src="https://github.com/KessokuTeaTime/Faded-Widgets/blob/artwork/content/white.gif?raw=true" />
+  <img src="https://raw.githubusercontent.com/KessokuTeaTime/artwork/main/videos/Faded-Widgets/white.gif" />
 </div>
 
 <br />
