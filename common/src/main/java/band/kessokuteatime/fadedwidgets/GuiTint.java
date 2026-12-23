@@ -44,7 +44,7 @@ public final class GuiTint {
 	}
 
 	public static int applyPremultiplied(int color, float opacity) {
-		return scale(color, opacity, opacity, opacity, opacity);
+		return scale(color, 1.0F, 1.0F, 1.0F, opacity);
 	}
 
 	private static void push(float red, float green, float blue, float alpha) {
