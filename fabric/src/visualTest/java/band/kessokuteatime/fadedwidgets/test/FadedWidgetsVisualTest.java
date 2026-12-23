@@ -15,7 +15,7 @@ public final class FadedWidgetsVisualTest implements FabricClientGameTest {
 		});
 
 		try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
-			singleplayer.getClientLevel().waitForChunksRender();
+			singleplayer.getConnection().waitForChunksRender();
 			context.waitTicks(10);
 			context.takeScreenshot("fadedwidgets-visible");
 

@@ -6,7 +6,7 @@
 
 ## Installation
 
-**Faded Widgets 2.3.0** supports **Fabric** and **NeoForge** on Minecraft `26.2`. [Verticality](https://modrinth.com/mod/verticality) is optional; when installed, the hotbar follows its vertical exit direction.
+**Faded Widgets 2.3.0** supports **Fabric** and **NeoForge** on Minecraft `26.3`. [Verticality](https://modrinth.com/mod/verticality) is optional; when installed, the hotbar follows its vertical exit direction.
 
 The `Visual Test` workflow runs both loaders under Xvfb and uploads visible, fade-out, and fade-in frames without opening a local Minecraft window.
 
