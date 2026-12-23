@@ -16,6 +16,7 @@ public abstract class DebugScreenOverlayMixin {
 			GuiGraphicsExtractor graphics,
 			List<String> lines,
 			boolean rightAligned,
+			int offset,
 			Operation<Void> original
 	) {
 		float shift = graphics.guiWidth() * FadedWidgets.fading();
@@ -24,7 +25,7 @@ public abstract class DebugScreenOverlayMixin {
 				rightAligned ? -shift : shift,
 				0.0F,
 				FadedWidgets.Tint.NONE,
-				() -> original.call(graphics, lines, rightAligned)
+				() -> original.call(graphics, lines, rightAligned, offset)
 		);
 	}
 }
