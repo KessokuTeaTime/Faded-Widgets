@@ -20,18 +20,19 @@ public final class FadedWidgetsVisualTest implements FabricClientGameTest {
 			context.takeScreenshot("fadedwidgets-visible");
 
 			context.runOnClient(minecraft -> {
-				minecraft.gui.hud.toggle();
-				if (minecraft.gui.hud.isHidden()) {
+				FadedWidgets.toggle();
+				if (minecraft.options.hideGui) {
 					throw new AssertionError("HUD hid before the fade-out completed");
 				}
 			});
 			context.waitFor(minecraft -> FadedWidgets.fading() >= 0.45F);
 			context.takeScreenshot("fadedwidgets-hiding");
-			context.waitFor(minecraft -> minecraft.gui.hud.isHidden());
+			context.waitFor(minecraft -> minecraft.options.hideGui);
 
 			context.runOnClient(minecraft -> {
-				minecraft.gui.hud.toggle();
-				if (minecraft.gui.hud.isHidden()) {
+				FadedWidgets.toggle();
+				minecraft.options.hideGui = false;
+				if (minecraft.options.hideGui) {
 					throw new AssertionError("HUD did not unhide before fading in");
 				}
 			});

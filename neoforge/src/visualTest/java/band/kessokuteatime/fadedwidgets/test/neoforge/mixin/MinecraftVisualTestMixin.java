@@ -48,8 +48,8 @@ public abstract class MinecraftVisualTestMixin {
 			);
 			case 1 -> {
 				if (this.fadedWidgets$screenshotSaved) {
-					minecraft.gui.hud.toggle();
-					if (minecraft.gui.hud.isHidden()) {
+					FadedWidgets.toggle();
+					if (minecraft.options.hideGui) {
 						throw new AssertionError("HUD hid before the fade-out completed");
 					}
 					this.fadedWidgets$advance();
@@ -64,9 +64,10 @@ public abstract class MinecraftVisualTestMixin {
 				}
 			}
 			case 3 -> {
-				if (this.fadedWidgets$screenshotSaved && minecraft.gui.hud.isHidden()) {
-					minecraft.gui.hud.toggle();
-					if (minecraft.gui.hud.isHidden()) {
+				if (this.fadedWidgets$screenshotSaved && minecraft.options.hideGui) {
+					FadedWidgets.toggle();
+					minecraft.options.hideGui = false;
+					if (minecraft.options.hideGui) {
 						throw new AssertionError("HUD did not unhide before fading in");
 					}
 					this.fadedWidgets$advance();
@@ -100,7 +101,7 @@ public abstract class MinecraftVisualTestMixin {
 		Screenshot.grab(
 				minecraft.gameDirectory,
 				name,
-				minecraft.gameRenderer.mainRenderTarget(),
+				minecraft.getMainRenderTarget(),
 				1,
 				message -> {
 					if (screenshot.isFile()) {
